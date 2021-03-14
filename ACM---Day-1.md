@@ -41,4 +41,6 @@ As soon you've the secret you can modify the `ingresscontroller`
 oc patch ingresscontroller default -n openshift-ingress-operator --type=merge --patch='{"spec": { "defaultCertificate": { "name": "router-certs" }
 ```
 
+According to the [acme.sh](https://github.com/acmesh-official/acme.sh) cert will be automatically renewd every [60 days](https://github.com/acmesh-official/acme.sh#12-how-to-renew-the-certs)
+
 Thanks to [Blog: Installing les encrypt certificate for Openshift 4](https://www.openshift.com/blog/requesting-and-installing-lets-encrypt-certificates-for-openshift-4)
