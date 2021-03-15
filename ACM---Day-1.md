@@ -38,7 +38,7 @@ oc create secret tls router-certs --cert=fullchain.cer --key=${API}.key -n opens
 As soon you've the secret you can modify the `ingresscontroller`
 
 ```shell
-oc patch ingresscontroller default -n openshift-ingress-operator --type=merge --patch='{"spec": { "defaultCertificate": { "name": "router-certs" }
+oc patch ingresscontroller default -n openshift-ingress-operator --type=merge --patch='{"spec": { "defaultCertificate": { "name": "router-certs" } } }'
 ```
 
 According to the [acme.sh](https://github.com/acmesh-official/acme.sh) cert will be automatically renewd every [60 days](https://github.com/acmesh-official/acme.sh#12-how-to-renew-the-certs)
