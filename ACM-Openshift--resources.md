@@ -13,14 +13,14 @@ The goal of this page is to present the anatomy of ACM from the Openshift/Kubern
 | cert-manager-webhook-???-cainjector                    |  [Kubernes Cert-Manager CA Injector](https://cert-manager.io/docs/installation/kubernetes/#verifying-the-installation)              | 
 | cluster-manager                                        | TODO             | 
 | clusterlifecycle-state-metrics                         | TODO             | 
-| configmap-watcher-???                                  | TODO             | 
+| configmap-watcher-???                                  | configmap-watcher checks configmap for `cert-manager` configuration changes | 
 | console-chart-30009-console-v2                         | TODO             | 
 | console-chart-30009-consoleapi                         | TODO             | 
-| console-header                                         | TODO             | 
+| console-header                                         | console-header exposes functionality related to console `UI` header              | 
 | grc-???-grcui                                          | TODO             | 
 | grc-???-grcuiapi                                       | TODO             | 
 | grc-???-policy-propagator                              | TODO             | 
-| hive-operator                                          | TODO             | 
+| hive-operator                                          | It handles API driven cluster provsioner [hive](https://github.com/openshift/hive) via operator pattern| 
 | klusterlet-addon-controller                            | TODO             | 
 | kui-web-terminal                                       | TODO             |  
 | managedcluster-import-controller                       | TODO             |  
