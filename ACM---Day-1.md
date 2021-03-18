@@ -10,6 +10,8 @@ Goal of this page is to document a series of common best practices during the in
 
 ## Add an ACME certificate
 
+This document will add a valid ACME certificate to the HUB Openshift
+
 > **_Version:_**  Tested with Openshift 4.7
 
 ```shell
