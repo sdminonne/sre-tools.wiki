@@ -1,4 +1,4 @@
-We can deploy Single Node OpenShift cluster development drivers given access to the release images. You will need a release that has support for SNO deployment.
+We can deploy SNO cluster development drivers given access to the release images. You will need a release that has support for SNO deployment.
 
 1. Obtain access to the image with a release that supports SNO. If there is a pull secret, add the secret to your pull secret json file associated with your provider connection secret associated with the cloud or environment you plan to deploy.
 
