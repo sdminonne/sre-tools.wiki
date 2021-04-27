@@ -10,7 +10,9 @@ Goal of this page is to document a series of common best practices during the in
 
 ## Add an ACME certificate
 
-This document will add a valid ACME certificate to the HUB Openshift
+
+
+This document will add a valid ACME certificate to the HUB Openshift Route and to the API endpoint
 
 > **_Version:_**  Tested with Openshift 4.7
 
@@ -37,12 +39,22 @@ You should create a secret with the key and the full chain certificate, both in 
 ```shell
 oc create secret tls router-certs --cert=fullchain.cer --key=${API}.key -n openshift-ingress
 ```
-As soon you've the secret you can modify the `ingresscontroller`
+As soon you have the secret you can modify the `ingress controller
 
 ```shell
 oc patch ingresscontroller default -n openshift-ingress-operator --type=merge --patch='{"spec": { "defaultCertificate": { "name": "router-certs" } } }'
 ```
 
+Now using the same set of certificates you can also add the same let's encrypt certificate to APIs:
+
+```shell
+oc create secret tls api-certs --cert=fullchain.cer --key=${API}.key -n openshift-config
+oc patch apiserver cluster \
+     --type=merge -p \
+     "{\"spec\":{\"servingCerts\": {\"namedCertificates\": [{\"names\": [\"${API}\"], \"servingCertificate\": {\"name\": \"api-certs\"}}]}}}"
+```
+
 According to the [acme.sh](https://github.com/acmesh-official/acme.sh) cert will be automatically renewd every [60 days](https://github.com/acmesh-official/acme.sh#12-how-to-renew-the-certs)
 
-Thanks to [Blog: Installing les encrypt certificate for Openshift 4](https://www.openshift.com/blog/requesting-and-installing-lets-encrypt-certificates-for-openshift-4)
+Thanks to [Blog: Installing letsencrypt certificate for Openshift 4](https://www.openshift.com/blog/requesting-and-installing-lets-encrypt-certificates-for-openshift-4)
+and to [Official documentation for API certs](https://docs.openshift.com/container-platform/4.6/security/certificates/replacing-default-ingress-certificate.html)
